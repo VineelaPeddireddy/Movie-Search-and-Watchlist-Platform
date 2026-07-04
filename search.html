@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results - My Movie App</title>
+<style>
+/* ===== Fonts & Body ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #e0eafc, #cfdef3);
+    color: #2c3e50;
+    text-align: center;
+    transition: background 0.5s ease;
+    background-image: url("https://i.pinimg.com/1200x/fa/d5/aa/fad5aa2e7f750e518b08f90280ff070f.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* ===== Header ===== */
+h1 {
+    margin: 40px 0 20px 0;
+    font-size: 3em;
+    color: #e6ecf1;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* ===== Main Container ===== */
+.container {
+    width: 80%;
+    margin: 0 auto;
+    background: rgba(240, 236, 236, 0.25);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* ===== Paragraphs ===== */
+p {
+    font-size: 1.1em;
+    margin: 15px 0;
+    color: black;
+}
+
+/* ===== Links ===== */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(106,17,203,0.3);
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 40px;
+    background: rgba(106,17,203,0.6);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<h1>Search Results</h1>
+
+<div class="container">
+    <p>This page shows the results of your movie search.</p>
+
+    <p>
+        Since we are not using JavaScript or a backend,
+        the search term you entered will appear in the URL like this:<br><br>
+        <b>search.html?query=Inception</b>
+    </p>
+
+    <p>You can now click below to go back:</p>
+    <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<footer>
+    © 2025 My Movie App
+</footer>
+<script>
+// =============== GET SEARCH QUERY FROM URL ===================
+const urlParams = new URLSearchParams(window.location.search);
+const query = urlParams.get("query");
+
+// Where to display result
+const container = document.querySelector(".container");
+
+// If no query provided
+if (!query || query.trim() === "") {
+    container.innerHTML = `
+        <h2>No Search Term Entered ❗</h2>
+        <p>Please go back and type a movie name.</p>
+        <a href="index.html">⬅ Back to Home</a>
+    `;
+} 
+else {
+    // Display searched text inside the container
+    container.innerHTML = `
+        <h2>Results for: <span style="color:#000;">"${decodeURIComponent(query)}"</span></h2>
+        <p>Feature not implemented yet, but your query is captured successfully.</p>
+        <p>Once database/JS filtering is added, results will appear here.</p>
+        <a href="index.html">⬅ Back to Home</a>
+    `;
+}
+</script>
+</body>
+</html>

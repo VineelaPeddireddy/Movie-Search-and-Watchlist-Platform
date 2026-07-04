@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT (2017)</title>
+    <style>
+        body{
+            color: #f0f4f7;
+            background-image: url("https://i.pinimg.com/1200x/fa/d5/aa/fad5aa2e7f750e518b08f90280ff070f.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        a.back {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin: 20px 0 40px 0;
+        }
+        a.back:hover {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(106,17,203,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">IT (2017)</h1>
+    <p align="center"><b>Cast:</b> Bill Skarsgård, Jaeden Martell, Finn Wolfhard</p>
+    <p align="center"><b>IMDb:</b> ⭐ 7.3/10</p>
+    <p align="center">A terrifying horror film where a shapeshifting entity known as Pennywise preys on children in Derry.</p>
+    <p align="center"><a href="index.html" class="back">⬅ Back to Home</a></p>
+    <script>
+// ================================
+// Back to Home Button Handler
+// ================================
+const backButton = document.querySelector("a.back");
+
+backButton.addEventListener("click", function(event) {
+    event.preventDefault();
+    window.location.href = "index.html";  // Redirect to Home Page
+});
+</script>
+</body>
+</html>

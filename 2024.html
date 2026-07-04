@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movies of 2024 - My Movie App</title>
+<style>
+/* ===== Fonts & Body ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #e0eafc, #cfdef3);
+    color: #2c3e50;
+    text-align: center;
+    transition: background 0.5s ease;
+    background-image: url("https://i.pinimg.com/1200x/fa/d5/aa/fad5aa2e7f750e518b08f90280ff070f.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* ===== Header ===== */
+h1 {
+    font-size: 3em;
+    margin: 40px 0 10px 0;
+    color: #e4e8ec;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* ===== Subtitle ===== */
+p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #e8ebef;
+}
+
+/* ===== Movie Gallery ===== */
+.movies {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 40px 0;
+    width: 100%;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* ===== Movie Card ===== */
+.card {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 250px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* ===== Movie Poster ===== */
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Movie Title ===== */
+.card h3 {
+    font-size: 1.1em;
+    color: #2c3e50;
+    margin: 5px 0;
+}
+
+/* ===== Back Button ===== */
+a.back {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    margin: 20px 0 40px 0;
+}
+
+a.back:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(106,17,203,0.3);
+}
+
+/* ===== Footer ===== */
+footer {
+    background: rgba(106,17,203,0.6);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin: 0 auto 20px auto;
+    width: 90%;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<h1>Movies of 2024</h1>
+<p>Check out more exciting 2024 Hollywood blockbusters!</p>
+
+<div class="movies">
+        <!-- Dune: Part Two -->
+    <div class="card">
+        <a href="dune.html">
+            <img src="https://i.pinimg.com/736x/ec/53/e6/ec53e6a1733537aba98ef4198c1c1af0.jpg" alt="Dune Part Two">
+        </a>
+        <h3>Dune: Part Two (2024)</h3>
+    </div>
+
+    <!-- Godzilla x Kong: The New Empire -->
+    <div class="card">
+        <a href="gk.html">
+            <img src="https://i.pinimg.com/736x/86/fc/93/86fc9334af36cdd450e8ef4ea289d94e.jpg" alt="Godzilla x Kong The New Empire">
+        </a>
+        <h3>Godzilla x Kong: The New Empire (2024)</h3>
+    </div>
+
+    <!-- Deadpool & Wolverine -->
+    <div class="card">
+        <a href="dw.html">
+            <img src="https://i.pinimg.com/736x/c7/69/4b/c7694b8df1763955d59a2f96aac7c50e.jpg" alt="Deadpool and Wolverine">
+        </a>
+        <h3>Deadpool & Wolverine (2024)</h3>
+    </div>
+</div>
+
+<a href="index.html" class="back">⬅ Back to Home</a>
+
+<footer>
+    © 2024 My Movie App
+</footer>
+<script>
+// ================================
+// Make all movie cards clickable
+// ================================
+document.querySelectorAll(".card a").forEach(movie => {
+    movie.addEventListener("click", function(event) {
+        event.preventDefault();
+        const link = this.getAttribute("href");
+        window.location.href = link;
+    });
+});
+
+// ================================
+// Back to Home Button
+// ================================
+const backButton = document.querySelector("a.back");
+
+backButton.addEventListener("click", function(event) {
+    event.preventDefault();
+    window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
